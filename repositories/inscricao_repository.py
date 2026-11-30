@@ -65,3 +65,14 @@ class InscricaoRepository:
         )
         conn.commit()
         conn.close()
+
+    def contar_presencas(self, usuario_id, organizacao_id):
+        conn = sqlite3.connect('database/trilha.db')
+        total = conn.execute(
+            '''SELECT COUNT(*) FROM inscricoes i
+            JOIN atividades a ON a.id = i.atividade_id
+            WHERE i.usuario_id = ? AND a.organizacao_id = ? AND i.presente = 1''',
+            (usuario_id, organizacao_id)
+        ).fetchone()[0]
+        conn.close()
+        return total

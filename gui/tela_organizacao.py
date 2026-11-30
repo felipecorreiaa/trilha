@@ -1,5 +1,7 @@
 import customtkinter as ctk
 import webbrowser
+import os
+from controllers.certificado_controller import CertificadoController
 from datetime import datetime
 from tkinter import messagebox
 from controllers.usuario_controller import UsuarioController
@@ -26,6 +28,7 @@ class TelaOrganizacao(ctk.CTkFrame):
         self.dono = organizacao['gestor_id'] == usuario['id']
         self.atividades_controller = AtividadesController()
         self.inscricao_controller = InscricaoController()
+        self.certificado_controller = CertificadoController()
 
         gestor = UsuarioController().buscar_por_id(organizacao['gestor_id'])
         if gestor:
@@ -41,6 +44,9 @@ class TelaOrganizacao(ctk.CTkFrame):
         if self.dono:
             ctk.CTkButton(topo, text="Adicionar atividade", width=160,
                           command=self.adicionar).pack(side="right")
+        else:
+            ctk.CTkButton(topo, text="Emitir certificado", width=160,
+                          command=self.emitir_certificado).pack(side="right")
         ctk.CTkLabel(self, text=f"Gestor: {nome_gestor}").pack(anchor="w", padx=20)
 
         self.label_msg = ctk.CTkLabel(self, text="")
@@ -173,3 +179,9 @@ class TelaOrganizacao(ctk.CTkFrame):
 
     def abrir_presenca(self, atividade):
         JanelaPresenca(self, atividade, self.usuario, self.inscricao_controller)
+
+    def emitir_certificado(self):
+        sucesso, mensagem, caminho = self.certificado_controller.emitir(self.usuario, self.organizacao)
+        self.mostrar_mensagem(sucesso, mensagem)
+        if sucesso:
+            os.startfile(os.path.abspath(caminho))
