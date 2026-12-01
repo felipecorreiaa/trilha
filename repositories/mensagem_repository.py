@@ -13,11 +13,11 @@ class MensagemRepository:
 
     def buscar_por_id(self, mensagem_id):
         conn = sqlite3.connect('database/trilha.db')
-        cursor = conn.cursor()
-        cursor.execute('''
+        conn.row_factory = sqlite3.Row
+        mensagem = conn.execute('''
             SELECT * FROM mensagens WHERE id = ?
-        ''', (mensagem_id,))
-        mensagem = cursor.fetchone()
+        ''', (mensagem_id,)
+        ).fetchone()
         conn.close()
         return mensagem
 

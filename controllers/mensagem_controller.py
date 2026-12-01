@@ -1,13 +1,13 @@
 from datetime import datetime
 from repositories.mensagem_repository import MensagemRepository
-from repositories.organizacoes_repository import OrganizacaoRepository
+from repositories.organizacoes_repository import OrganizacoesRepository
 
 TEXTO_MAXIMO = 280
 
 class MensagemController:
     def __init__(self):
         self.mensagem_repository = MensagemRepository()
-        self.organizacao_repository = OrganizacaoRepository()
+        self.organizacoes_repository = OrganizacoesRepository()
 
     def validar(self, texto):
         if not texto.strip():
@@ -20,7 +20,7 @@ class MensagemController:
         erro = self.validar(texto)
         if erro:
             return False, erro
-        if not self.organizacao_repository.buscar_por_id(organizacao_id):
+        if not self.organizacoes_repository.buscar_por_id(organizacao_id):
             return False, "Organização não encontrada."
         data_hora = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         self.mensagem_repository.inserir(organizacao_id, usuario_id, texto.strip(), data_hora)
@@ -48,11 +48,11 @@ class MensagemController:
 
         autor = mensagem['usuario_id'] == usuario_id
         gestor = False
-        organizacao = self.organizacao_repository.buscar_por_id(mensagem['organizacao_id'])
+        organizacao = self.organizacoes_repository.buscar_por_id(mensagem['organizacao_id'])
         if organizacao:
             gestor = organizacao['gestor_id'] == usuario_id
 
         if not autor and not gestor:
             return False, "Você só pode excluir as suas mensagens."
-        self.repository.excluir(mensagem_id)
+        self.mensagem_repository.excluir(mensagem_id)
         return True, "Mensagem excluída."

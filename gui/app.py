@@ -6,6 +6,7 @@ from gui.tela_organizacoes import TelaOrganizacoes
 from gui.tela_conta import TelaConta
 from gui.tela_organizacao import TelaOrganizacao
 from gui.tela_minhas_organizacoes import TelaMinhasOrganizacoes
+from gui.tela_forum import TelaForum
 
 ctk.set_appearance_mode("dark")
 ctk.ThemeManager.theme["CTkFont"]["family"] = "Small Fonts"
@@ -38,11 +39,6 @@ class App(ctk.CTk):
         self.usuario = usuario
         self.mostrar_organizacoes()
 
-    def mostrar_organizacoes(self):
-        self.trocar_tela(TelaOrganizacoes(
-            self, self.usuario, self.abrir_organizacao, self.mostrar_conta, self.sair
-        ))
-
     def abrir_organizacao(self, organizacao):
         self.trocar_tela(TelaOrganizacao(
             self, self.usuario, organizacao, self.mostrar_organizacoes
@@ -63,10 +59,15 @@ class App(ctk.CTk):
     def mostrar_organizacoes(self):
         self.trocar_tela(TelaOrganizacoes(
             self, self.usuario, self.abrir_organizacao, self.mostrar_conta,
-            self.mostrar_minhas_organizacoes, self.sair
+            self.mostrar_minhas_organizacoes, self.sair, self.abrir_forum 
         ))
 
     def mostrar_minhas_organizacoes(self):
         self.trocar_tela(TelaMinhasOrganizacoes(
             self, self.usuario, self.mostrar_organizacoes
+        ))
+
+    def abrir_forum(self, organizacao):
+        self.trocar_tela(TelaForum(
+            self, self.usuario, organizacao, self.mostrar_organizacoes
         ))

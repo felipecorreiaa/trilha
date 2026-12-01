@@ -3,10 +3,11 @@ from controllers.organizacoes_controller import OrganizacoesController
 
 
 class TelaOrganizacoes(ctk.CTkFrame):
-    def __init__(self, master, usuario, ao_abrir, ao_conta, ao_minhas, ao_sair):
+    def __init__(self, master, usuario, ao_abrir, ao_conta, ao_minhas, ao_sair, ao_forum):
         super().__init__(master, fg_color="transparent")
         self.controller = OrganizacoesController()
         self.ao_abrir = ao_abrir
+        self.ao_forum = ao_forum
 
         topo = ctk.CTkFrame(self, fg_color="transparent")
         topo.pack(fill="x", padx=20, pady=(20, 10))
@@ -53,3 +54,5 @@ class TelaOrganizacoes(ctk.CTkFrame):
                          font=("Small Fonts", 16)).pack(side="left", padx=15, pady=10)
             ctk.CTkButton(linha, text="Abrir", width=80,
                           command=lambda o=organizacao: self.ao_abrir(o)).pack(side="right", padx=15)
+            ctk.CTkButton(linha, text="Fórum", width=80,
+                          command=lambda o=organizacao: self.ao_forum(o)).pack(side="right", padx=5)
