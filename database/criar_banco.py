@@ -46,6 +46,16 @@ def criar_tabelas():
         UNIQUE(atividade_id, usuario_id))
     ''')
 
+#criar tabela de mensagens
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS mensagens(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    organizacao_id INTEGER NOT NULL REFERENCES organizacoes(id),
+    usuario_id INTEGER NOT NULL REFERENCES usuarios(id),
+    texto TEXT NOT NULL,
+    data_hora TEXT NOT NULL)
+    ''')
+
     conn.commit()
     conn.close()
 
