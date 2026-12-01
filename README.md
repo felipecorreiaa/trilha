@@ -30,7 +30,7 @@ Gestores e membros de organizações estudantis em ambiente universitário.
 
 ## 💡 Funcionalidades de inovação
 
-Em vez de o gestor conferir planilhas de presença, o Trilha liga as etapas em um fluxo único: o membro se inscreve na atividade e o gestor registra a presença em atividades.
+Em vez de o gestor conferir planilhas de presença, o Trilha liga as etapas em um fluxo único: o membro se inscreve na atividade, gestor registra a presença em atividades e no fim o membro recebe o certificado pela participação nas atividades.
 
 ## 🛠️ Tecnologias
 
