@@ -26,6 +26,8 @@ Gestores e membros de organizações estudantis em ambiente universitário.
 
 📄 Certificado em PDF ao atingir critério de presença mínima
 
+💬 Fórum por organização
+
 ## 💡 Funcionalidades de inovação
 
 Em vez de o gestor conferir planilhas de presença, o Trilha liga as etapas em um fluxo único: o membro se inscreve na atividade e o gestor registra a presença em atividades.
@@ -36,7 +38,11 @@ Python
 
 CustomTkinter
 
+Pillow
+
 SQLite
+
+ReportLab
 
 ## 🧩 Organização dos módulos
 
@@ -47,14 +53,20 @@ Tela -> Controller -> Repository -> Banco SQLite
 ## 🚀 Como executar
 
 Clone o repositório:  
-git clone https://github.com/felipecorreiaa/trilha.git  
+```bash
+git clone https://github.com/felipecorreiaa/trilha.git
 cd trilha
+```
 
 Instale as dependências:  
+```bash
 pip install -r requirements.txt
+```
 
 Execute o sistema:  
+```bash
 python main_gui.py
+```
 
 ## 🚀 Release 1.0
 |Funcionalidade	| Descrição |
@@ -81,6 +93,10 @@ python main_gui.py
 | Funcionalidade | Descrição |
 |---|---|
 | Emissão de Certificado em PDF | Ao atingir critério mínimo de presença, o membro consegue emitir um certificado de participação. |
+| Publicação de Mensagem no Fórum | Qualquer usuário pode publicar uma mensagem no fórum de uma organização com limite de 280 caracteres. |
+| Leitura do Fórum | Qualquer usuário pode ver as mensagens do fórum da organização. |
+| Edição de Mensagem | O autor pode editar o texto da própria mensagem. |
+| Exclusão de Mensagem | O autor pode excluir a própria mensagem, e o gestor da organização pode excluir qualquer mensagem do fórum, após confirmar. |
 
 
 ## Possibilidade de Futuras Funcionalidades
@@ -88,7 +104,7 @@ python main_gui.py
 
 📁 Repositório de arquivos da organização (upload e download)
 
-📢 Mural de Avisos
+📧 Confirmação de cadastro por e-mail
 
 
 ## 🎓 Projeto acadêmico
