@@ -24,6 +24,7 @@ Gestores e membros de organizações estudantis em ambiente universitário.
 
 👤 Minha conta: alteração dos dados e exclusão da conta
 
+📄 Certificado em PDF ao atingir critério de presença mínima
 
 ## 💡 Funcionalidades de inovação
 
@@ -74,9 +75,16 @@ python main_gui.py
 | Inscrição na Atividade | O usuário se inscreve em uma atividade da organização ou cancela a inscrição. Não permite inscrição em atividade que já aconteceu nem inscrição duplicada. |
 | Controle de Presença | O gestor escolhe uma atividade, vê os inscritos e marca ou desmarca a presença de cada um. |
 
+
+## 🚀 Release 3.0
+
+| Funcionalidade | Descrição |
+|---|---|
+| Emissão de Certificado em PDF | Ao atingir critério mínimo de presença, o membro consegue emitir um certificado de participação. |
+
+
 ## Possibilidade de Futuras Funcionalidades
 
-📄 Emissão de certifica em PDF ao atingir um critério mínimo de presença
 
 📁 Repositório de arquivos da organização (upload e download)
 
