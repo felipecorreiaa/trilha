@@ -98,6 +98,16 @@ python main_gui.py
 | Edição de Mensagem | O autor pode editar o texto da própria mensagem. |
 | Exclusão de Mensagem | O autor pode excluir a própria mensagem, e o gestor da organização pode excluir qualquer mensagem do fórum, após confirmar. |
 
+## 📚 Conteúdos da ementa na Release 3.0
+
+| Funcionalidade | Conteúdo da ementa | Como aparece no código |
+|---|---|---|
+| **Certificado em PDF** | Funções; expressões; estrutura de controle | A função `gerar_pdf` recebe os dados do membro (nome, organização, presenças, data), cria o PDF com o ReportLab e devolve o caminho do arquivo. Posições do texto calculadas com expressões (`largura / 2`). O certificado só é emitido se o membro atingiu a presença mínima (`if`). |Posições calculadas com expressões (`largura - 50`). |
+| **Publicação de mensagem** | Orientação a objetos; estrutura de controle; estruturas de dados | Classes `MensagemController` e `MensagemRepository`. Validações com `if`. Tuplas nos parâmetros do SQL e no retorno `(sucesso, mensagem)`. |
+| **Leitura do fórum** | Estruturas de dados; repetição; funções | `fetchall()` devolve uma lista de registros acessados por nome (`postagem['autor']`). `for` cria um frame por mensagem, e `formatar_data_hora` formata a data. |
+| **Edição de mensagem** | Orientação a objetos; estrutura de controle | Atributo `editando_mensagem_id` guarda o estado da tela. Só o autor edita. |
+| **Exclusão de mensagem** | Estrutura de controle; operadores | Permissão com operadores lógicos (`autor`, `gestor`). Autor ou gestor da organização exclui. |
+
 
 ## Possibilidade de Futuras Funcionalidades
 
