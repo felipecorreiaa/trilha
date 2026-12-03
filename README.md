@@ -108,9 +108,18 @@ python main_gui.py
 | Edição de mensagem | Orientação a objetos; estrutura de controle | Atributo `editando_mensagem_id` guarda o estado da tela. Só o autor pode edita. |
 | Exclusão de mensagem | Estrutura de controle; operadores | Permissão com operadores lógicos (`autor`, `gestor`). Autor ou gestor da organização pode excluir. |
 
+## 🖼️ Telas
+
+### Login e Tela de organizações
+<img src="prints/inicio.png" width="300"> <img src="prints/organizações.png" width="300">
+
+### Fórum e Tela da organização
+<img src="prints/fórum.png" width="300"> <img src="prints/organização.png" width="300">
+
+### Minha conta e Tela de minhas organizações (gestor)
+<img src="prints/conta.png" width="300"> <img src="prints/minhas-organizações.png" width="300">
 
 ## Possibilidade de Futuras Funcionalidades
-
 
 📁 Repositório de arquivos da organização (upload e download)
 
