@@ -111,13 +111,13 @@ python main_gui.py
 ## 🖼️ Telas
 
 ### Login e Tela de organizações
-<img src="prints/inicio.png" width="350"> <img src="prints/organizações.png" width="350">
+<img src="prints/inicio.png" width="400"> <img src="prints/organizações.png" width="400">
 
 ### Fórum e Tela da organização
-<img src="prints/fórum.png" width="300"> <img src="prints/organização.png" width="300">
+<img src="prints/fórum.png" width="400"> <img src="prints/organização.png" width="400">
 
 ### Minha conta e Tela de minhas organizações (gestor)
-<img src="prints/conta.png" width="300"> <img src="prints/minhas-organizações.png" width="300">
+<img src="prints/conta.png" width="400"> <img src="prints/minhas-organizações.png" width="400">
 
 ## Possibilidade de Futuras Funcionalidades
 
